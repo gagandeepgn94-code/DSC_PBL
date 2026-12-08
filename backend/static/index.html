@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intelligent Library Management System | Discrete Structures & AI (UE25CS2301)</title>
+  <!-- Chart.js for Recurrence & GD Loss curves -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #060913;
+      --surface: rgba(13, 19, 34, 0.88);
+      --card-bg: #0d1322;
+      --border: rgba(255, 255, 255, 0.08);
+      --primary: #38bdf8;
+      --secondary: #10b981;
+      --tertiary: #818cf8;
+      --warning: #f59e0b;
+      --error: #f43f5e;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 15% 10%, #102442 0%, #060913 55%);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    /* Top Navbar */
+    header {
+      background-color: rgba(9, 14, 26, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 26px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge-course {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--secondary);
+      border-radius: 50%;
+      margin-right: 6px;
+      box-shadow: 0 0 8px var(--secondary);
+    }
+    /* Main Layout */
+    .app-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+    /* Sidebar */
+    aside {
+      width: 256px;
+      background-color: rgba(9, 14, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding-top: 8px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-item:hover {
+      background-color: rgba(56, 189, 248, 0.05);
+      color: #fff;
+    }
+    .nav-item.active {
+      background-color: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+    /* Content Area */
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* UI Components */
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background-color: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .kpi-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .kpi-info h4 { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .kpi-info .val { font-size: 22px; font-weight: 700; color: #fff; margin-top: 2px; }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      background: var(--card-bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    th {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 12px 16px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+      color: #e2e8f0;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight-row { background: rgba(56, 189, 248, 0.15) !important; font-weight: bold; }
+
+    /* Inputs, Buttons, Sliders */
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-end;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 140px;
+    }
+    label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    select, input[type="text"], input[type="number"] {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #fff;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    select:focus, input:focus { border-color: var(--primary); }
+    .btn {
+      background: var(--primary);
+      color: #0b1120;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-secondary { background: var(--secondary); }
+
+    /* Badges & Chips */
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-approved { background: rgba(52, 211, 153, 0.15); color: var(--secondary); border: 1px solid var(--secondary); }
+    .badge-reserve { background: rgba(251, 191, 36, 0.15); color: var(--warning); border: 1px solid var(--warning); }
+    .badge-denied { background: rgba(248, 113, 113, 0.15); color: var(--error); border: 1px solid var(--error); }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .chip.true { color: var(--secondary); border-color: rgba(52, 211, 153, 0.4); }
+    .chip.false { color: var(--error); border-color: rgba(248, 113, 113, 0.4); }
+
+    /* Alert Banners */
+    .alert-banner {
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid var(--error);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .alert-banner.info {
+      background: rgba(99, 102, 241, 0.12);
+      border-color: #6366f1;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .plot-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .plot-box img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .segmented {
+      display: flex;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+    .segmented button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .segmented button.active {
+      background: var(--primary);
+      color: #0b1120;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Overlay -->
+  <div id="login-overlay" style="position:fixed; inset:0; background:var(--bg); z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px;">
+    <div class="card" style="width:100%; max-width:420px; margin:0;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+        <div style="background:rgba(56,189,248,0.15); border:1px solid var(--primary); padding:10px; border-radius:10px; font-size:22px;">📚</div>
+        <div>
+          <h2 style="font-size:18px; color:#fff;">Intelligent Library System</h2>
+          <p style="font-size:12px; color:var(--text-muted);">UE25CS2301 • Role-Based Sign In</p>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Username (admin or s101–s108)</label>
+        <input type="text" id="login-username" value="admin">
+      </div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>Password</label>
+        <input type="password" id="login-password" value="admin123" onkeydown="if(event.key==='Enter') doLogin()" style="background:#0f172a; border:1px solid var(--border); border-radius:8px; color:#fff; padding:10px 12px; font-size:13px;">
+      </div>
+      <div id="login-error" style="display:none; color:var(--error); font-size:12px; margin-bottom:12px; background:rgba(248,113,113,0.1); border:1px solid var(--error); padding:8px 10px; border-radius:6px;"></div>
+      <button class="btn" style="width:100%; justify-content:center;" onclick="doLogin()">Sign In</button>
+      <div style="border-top:1px solid var(--border); margin-top:18px; padding-top:14px;">
+        <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px; font-weight:600;">Quick-Fill Demo Accounts:</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="chip" style="cursor:pointer; color:var(--primary);" onclick="fillLogin('admin','admin123')">Librarian (admin)</button>
+          <button class="chip" style="cursor:pointer; color:var(--secondary);" onclick="fillLogin('s101','student123')">Student (s101)</button>
+          <button class="chip" style="cursor:pointer; color:var(--warning);" onclick="fillLogin('s103','student123')">Overdue (s103)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header>
+    <div class="brand">
+      <span class="badge-course">UE25CS2301 PBL</span>
+      <span class="brand-title">Mathematical Modelling & AI Library Optimizer</span>
+    </div>
+    <div class="nav-links">
+      <span id="user-role-badge" class="badge badge-approved" style="display:none;"></span>
+      <span><span class="status-dot"></span>FastAPI Online</span>
+      <a href="/docs" target="_blank">Swagger API Docs ↗</a>
+      <button id="logout-btn" class="btn" style="display:none; padding:6px 12px; font-size:12px; background:var(--error); color:#0b1120;" onclick="doLogout()">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside>
+      <div class="nav-item active" onclick="switchTab('dashboard', this)">📊 Dashboard</div>
+      <div class="nav-item" onclick="switchTab('unit1', this)">🔀 Unit 1: Logic Desk</div>
+      <div class="nav-item" data-librarian="true" onclick="switchTab('unit2', this)">🔢 Unit 2: Combinatorics</div>
+      <div class="nav-item" data-librarian="true" onclick="switchTab('unit3', this)">🔗 Unit 3: Relations & Posets</div>
+      <div class="nav-item" data-librarian="true" onclick="switchTab('unit4', this)">📈 Unit 4: Recurrences</div>
+      <div class="nav-item" data-librarian="true" onclick="switchTab('unit5', this)">🕸️ Unit 5: Graph Theory</div>
+      <div class="nav-item" data-librarian="true" onclick="switchTab('unit6', this)">🧠 Unit 6: AI Optimizer</div>
+    </aside>
+
+    <!-- Main Content Screens -->
+    <main>
+
+      <!-- 1. DASHBOARD -->
+      <section id="dashboard" class="screen active">
+        <h2 class="section-title">Library Overview Dashboard</h2>
+        <p class="section-sub">Real-time repository statistics, books inventory, and registered patrons</p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background: rgba(56,189,248,0.15); color: var(--primary);">🎓</div>
+            <div class="kpi-info"><h4>TOTAL STUDENTS</h4><div class="val" id="kpi-students">-</div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background: rgba(52,211,153,0.15); color: var(--secondary);">📚</div>
+            <div class="kpi-info"><h4>TOTAL BOOKS</h4><div class="val" id="kpi-books">-</div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background: rgba(167,139,250,0.15); color: var(--tertiary);">🏷️</div>
+            <div class="kpi-info"><h4>CATEGORIES</h4><div class="val" id="kpi-categories">-</div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background: rgba(251,191,36,0.15); color: var(--warning);">⏳</div>
+            <div class="kpi-info"><h4>ACTIVE RESERVES</h4><div class="val" id="kpi-reserves">-</div></div>
+          </div>
+        </div>
+
+        <div class="card" id="borrowed-books-card">
+          <h3 style="margin-bottom: 12px;" id="borrowed-books-heading">My Borrowed Books & Content</h3>
+          <div id="borrowed-books-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+            <h3>Live Books Catalog & Book Selection</h3>
+            <div id="dash-student-picker-wrap" style="display:none; align-items:center; gap:8px;">
+              <label for="dash-target-student" style="margin:0;">Target Student:</label>
+              <select id="dash-target-student" onchange="renderBooksTable()"></select>
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <input type="text" id="book-search-input" placeholder="Search books by title, author, or category..." oninput="renderBooksTable()" style="width:100%;">
+          </div>
+          <div id="book-action-banner" style="display:none; margin-bottom:12px;" class="alert-banner info"></div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Book ID</th><th>Title</th><th>Author</th><th>Category</th><th>Copies</th><th>Available</th><th>Demand Score</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="books-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Live Transactions Log</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Txn #</th><th>Student</th><th>Book</th><th>Action</th><th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="txns-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Registered Students & Circulation Profiles</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student ID</th><th>Name</th><th>Semester</th><th>Card ID</th><th>Borrowed</th><th>Status</th><th>Overdue Fine</th>
+                </tr>
+              </thead>
+              <tbody id="students-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. UNIT 1: LOGIC DESK -->
+      <section id="unit1" class="screen">
+        <h2 class="section-title">Unit 1: Propositional Logic & Automated Inference</h2>
+        <p class="section-sub">SymPy Boolean Expressions, Modus Ponens Trace, and 16-Row Truth Table Verification</p>
+
+        <div class="card">
+          <h3 style="margin-bottom: 14px;">Select Transaction Candidate</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Select Student</label>
+              <select id="u1-student-select"></select>
+            </div>
+            <div class="form-group">
+              <label>Select Book</label>
+              <select id="u1-book-select"></select>
+            </div>
+            <div class="form-group">
+              <label>Max Borrow Limit</label>
+              <select id="u1-limit-select">
+                <option value="2">2 Books</option>
+                <option value="3" selected>3 Books</option>
+                <option value="4">4 Books</option>
+              </select>
+            </div>
+            <button class="btn" onclick="runUnit1Evaluation()">Evaluate Policy</button>
+          </div>
+        </div>
+
+        <div id="u1-results" style="display:none;">
+          <!-- Decision Banner -->
+          <div id="u1-decision-banner" class="alert-banner"></div>
+
+          <!-- Propositions Cards -->
+          <div class="kpi-grid" id="u1-props-grid"></div>
+
+          <!-- SymPy Simplification Card -->
+          <div class="card">
+            <h3 style="margin-bottom: 10px;">SymPy Boolean Simplification</h3>
+            <div id="u1-simplified-formulas" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+
+          <!-- Modus Ponens Trace -->
+          <div class="card">
+            <h3 style="margin-bottom: 12px;">Step-by-Step Rules of Inference Trace (Modus Ponens)</h3>
+            <div id="u1-inference-steps" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <!-- 16-Row Truth Table -->
+          <div class="card">
+            <h3 style="margin-bottom: 12px;">Full 16-Row Truth Table (Row Highlighted)</h3>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Row #</th><th>P (Active)</th><th>Q (Stock)</th><th>R (No Fine)</th><th>S (Limit)</th><th>Issue (P∧Q∧R∧S)</th><th>Reserve (P∧¬Q∧R∧S)</th><th>Decision</th>
+                  </tr>
+                </thead>
+                <tbody id="u1-truth-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. UNIT 2: COMBINATORICS -->
+      <section id="unit2" class="screen">
+        <h2 class="section-title">Unit 2: Counting, Combinatorics & Formal Induction</h2>
+        <p class="section-sub">Permutations, Combinations with Repetition, SymPy Binomial Theorem, Induction & WOP</p>
+
+        <div class="card">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Pool Size n (Books): <span id="u2-n-val">8</span></label>
+              <input type="range" id="u2-n" min="1" max="25" value="8" oninput="document.getElementById('u2-n-val').innerText=this.value">
+            </div>
+            <div class="form-group">
+              <label>Selection Batch k: <span id="u2-k-val">3</span></label>
+              <input type="range" id="u2-k" min="1" max="10" value="3" oninput="document.getElementById('u2-k-val').innerText=this.value">
+            </div>
+            <div class="form-group">
+              <label>Induction Test n: <span id="u2-ind-val">10</span></label>
+              <input type="range" id="u2-ind" min="1" max="30" value="10" oninput="document.getElementById('u2-ind-val').innerText=this.value">
+            </div>
+            <button class="btn" onclick="runUnit2Analysis()">Recalculate Combinatorics</button>
+          </div>
+        </div>
+
+        <div id="u2-results">
+          <!-- WOP Banner -->
+          <div id="u2-wop-banner" class="alert-banner info"></div>
+
+          <!-- Formula Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-info"><h4>PERMUTATIONS P(n, k)</h4><div class="val" id="u2-perm">-</div><small id="u2-perm-exp" style="color:var(--text-muted)"></small></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info"><h4>COMBINATIONS C(n, k)</h4><div class="val" id="u2-comb">-</div><small id="u2-comb-exp" style="color:var(--text-muted)"></small></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-info"><h4>COMBINATIONS W/ REPETITION</h4><div class="val" id="u2-stars">-</div><small id="u2-stars-exp" style="color:var(--text-muted)"></small></div>
+            </div>
+          </div>
+
+          <!-- Binomial Expansion -->
+          <div class="card">
+            <h3 style="margin-bottom: 8px;">SymPy Binomial Expansion: (x + y)^k</h3>
+            <div id="u2-binomial-str" class="mono" style="padding:10px; background:#0f172a; border-radius:6px; margin-bottom:12px; color:var(--primary);"></div>
+            <div id="u2-binomial-terms" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+          </div>
+
+          <!-- Induction Proof -->
+          <div class="card">
+            <h3 style="margin-bottom: 12px;">Mathematical Induction Verifier: ∑_{i=1}^n i = n(n+1)/2</h3>
+            <div id="u2-induction-steps" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. UNIT 3: RELATIONS & FUNCTIONS -->
+      <section id="unit3" class="screen">
+        <h2 class="section-title">Unit 3: Relations, Functions & Category Poset</h2>
+        <p class="section-sub">Zero-One Matrix, Same-Semester Equivalence Partitions, Bijective Card Mapping & Transitive Reduction Hasse Diagram</p>
+
+        <div id="u3-php-alerts"></div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Same-Semester Relation Properties R = {(s₁, s₂) | sem(s₁) = sem(s₂)}</h3>
+          <div id="u3-prop-chips" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;"></div>
+          <div id="u3-partitions" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Hasse Diagram of Category Poset (networkx.transitive_reduction)</h3>
+          <div class="plot-box"><img id="u3-hasse-img" alt="Hasse Diagram"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Student × Book Zero-One Matrix M_R</h3>
+          <div class="table-container">
+            <table id="u3-matrix-table"></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 8px;">Function Mapping: f: StudentID → CardID</h3>
+          <p id="u3-card-proof" style="color:var(--text-muted); font-size:13px; line-height:1.5;"></p>
+        </div>
+      </section>
+
+      <!-- 5. UNIT 4: RECURRENCES -->
+      <section id="unit4" class="screen">
+        <h2 class="section-title">Unit 4: Recurrence Relations & Forecasting</h2>
+        <p class="section-sub">1st-Order Linear & 2nd-Order Characteristic Solutions with Interactive Forecast Chart</p>
+
+        <div class="card">
+          <div class="form-row">
+            <div class="form-group"><label>1st-Order r</label><input type="number" id="u4-r" value="1.05" step="0.01"></div>
+            <div class="form-group"><label>Influx c</label><input type="number" id="u4-c" value="5.0"></div>
+            <div class="form-group"><label>Initial a₀</label><input type="number" id="u4-a0" value="20.0"></div>
+            <div class="form-group"><label>2nd-Order c₁</label><input type="number" id="u4-c1" value="1.0"></div>
+            <div class="form-group"><label>2nd-Order c₂</label><input type="number" id="u4-c2" value="2.0"></div>
+            <div class="form-group"><label>Periods n</label><input type="number" id="u4-n" value="12"></div>
+            <button class="btn" onclick="runUnit4Forecast()">Forecast Trajectory</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;">
+          <div class="card">
+            <h4 style="color:var(--primary); margin-bottom:6px;">1st-Order Closed Form</h4>
+            <div id="u4-fo-formula" class="mono" style="font-size:14px; color:#fff; font-weight:700;"></div>
+            <div id="u4-fo-steps" style="margin-top:8px; font-size:11px; color:var(--text-muted);"></div>
+          </div>
+          <div class="card">
+            <h4 style="color:var(--secondary); margin-bottom:6px;">2nd-Order Characteristic Form</h4>
+            <div id="u4-so-formula" class="mono" style="font-size:14px; color:#fff; font-weight:700;"></div>
+            <div id="u4-so-steps" style="margin-top:8px; font-size:11px; color:var(--text-muted);"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Recurrence Trajectory Curve (Chart.js)</h3>
+          <canvas id="u4-chart" height="90"></canvas>
+        </div>
+      </section>
+
+      <!-- 6. UNIT 5: GRAPH THEORY -->
+      <section id="unit5" class="screen">
+        <h2 class="section-title">Unit 5: Graph Theory & Huffman Prefix Coding</h2>
+        <p class="section-sub">Topology Vulnerability (Cut-Points & Bridges), Block Decomposition, and Prefix Compression</p>
+
+        <div class="segmented">
+          <button id="btn-plot-net" class="active" onclick="switchGraphPlot(0)">Library Network</button>
+          <button id="btn-plot-block" onclick="switchGraphPlot(1)">Block Graph</button>
+          <button id="btn-plot-cut" onclick="switchGraphPlot(2)">Cut-Points & Bridges</button>
+        </div>
+
+        <div class="plot-box">
+          <img id="u5-plot-img" alt="Graph Plot">
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Network Resilience Metrics</h3>
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-info"><h4>ARTICULATION POINTS</h4><div class="val" id="u5-cut-val">-</div></div></div>
+            <div class="kpi-card"><div class="kpi-info"><h4>CRITICAL BRIDGES</h4><div class="val" id="u5-bridge-val">-</div></div></div>
+            <div class="kpi-card"><div class="kpi-info"><h4>AVG DEGREE</h4><div class="val" id="u5-deg-val">-</div></div></div>
+            <div class="kpi-card"><div class="kpi-info"><h4>CONNECTED</h4><div class="val" id="u5-conn-val">-</div></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Huffman Binary Prefix Code Table</h3>
+          <div id="u5-huffman-proof" style="color:var(--secondary); font-size:13px; font-weight:600; margin-bottom:12px;"></div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr><th>Book ID</th><th>Title</th><th>Demand</th><th>Probability</th><th>Prefix Code</th><th>Length</th></tr>
+              </thead>
+              <tbody id="u5-huffman-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. UNIT 6: AI OPTIMIZER -->
+      <section id="unit6" class="screen">
+        <h2 class="section-title">Unit 6: Math for AI & Constrained Optimization</h2>
+        <p class="section-sub">Multivariable Symbolic Gradients, Hessian Convexity, Lagrange Multipliers & Gradient Descent</p>
+
+        <div class="card">
+          <div class="form-row">
+            <div class="form-group"><label>Learning Rate α</label><input type="number" id="u6-lr" value="0.08" step="0.01"></div>
+            <div class="form-group"><label>Iterations T</label><input type="number" id="u6-iters" value="35"></div>
+            <div class="form-group"><label>Budget B (x₁+x₂=B)</label><input type="number" id="u6-b" value="28.0"></div>
+            <div class="form-group"><label>AI Target d₁</label><input type="number" id="u6-d1" value="16.0"></div>
+            <div class="form-group"><label>Math Target d₂</label><input type="number" id="u6-d2" value="12.0"></div>
+            <button class="btn" onclick="runUnit6Optimize()">Run Optimization</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Symbolic Calculus & Convexity Guarantee</h3>
+          <div id="u6-cost-str" class="mono" style="margin-bottom:6px; color:var(--primary);"></div>
+          <div id="u6-hessian-str" class="mono" style="margin-bottom:6px; color:var(--secondary);"></div>
+          <p id="u6-convex-exp" style="color:var(--text-muted); font-size:13px;"></p>
+        </div>
+
+        <div class="alert-banner info" id="u6-lagrange-banner"></div>
+
+        <div class="plot-box">
+          <img id="u6-contour-img" alt="Contour Plot">
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Gradient Descent Loss Curve (Chart.js)</h3>
+          <canvas id="u6-chart" height="90"></canvas>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    let authToken = null;
+    let currentUser = null;
+    let overviewData = null;
+    let u5Data = null;
+    let u4Chart = null;
+    let u6Chart = null;
+
+    function fillLogin(u, p) {
+      document.getElementById('login-username').value = u;
+      document.getElementById('login-password').value = p;
+    }
+
+    async function authFetch(url, options = {}) {
+      const headers = { ...(options.headers || {}) };
+      if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+      const res = await fetch(url, { ...options, headers });
+      if (res.status === 401) {
+        doLogout();
+        throw new Error('Session expired or unauthorized');
+      }
+      return res;
+    }
+
+    async function doLogin() {
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      const errEl = document.getElementById('login-error');
+      errEl.style.display = 'none';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.innerText = data.detail || 'Invalid credentials';
+          errEl.style.display = 'block';
+          return;
+        }
+        authToken = data.access_token;
+        currentUser = data.user;
+        document.getElementById('login-overlay').style.display = 'none';
+        const badge = document.getElementById('user-role-badge');
+        badge.innerText = `${currentUser.full_name} (${currentUser.role.toUpperCase()})`;
+        badge.style.display = 'inline-block';
+        document.getElementById('logout-btn').style.display = 'inline-flex';
+
+        // Role-based sidebar visibility
+        const isLib = currentUser.role === 'librarian';
+        document.querySelectorAll('[data-librarian="true"]').forEach(el => {
+          el.style.display = isLib ? 'flex' : 'none';
+        });
+        switchTab('dashboard', document.querySelector('.nav-item'));
+        await loadOverview();
+      } catch (e) {
+        errEl.innerText = e.message;
+        errEl.style.display = 'block';
+      }
+    }
+
+    function doLogout() {
+      authToken = null;
+      currentUser = null;
+      document.getElementById('login-overlay').style.display = 'flex';
+      document.getElementById('user-role-badge').style.display = 'none';
+      document.getElementById('logout-btn').style.display = 'none';
+    }
+
+    // Navigation Tab Switcher
+    function switchTab(screenId, el) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      if (el) el.classList.add('active');
+
+      if (screenId === 'unit3') runUnit3Analysis();
+      if (screenId === 'unit4') runUnit4Forecast();
+      if (screenId === 'unit5') runUnit5Network();
+      if (screenId === 'unit6') runUnit6Optimize();
+    }
+
+    // Load Overview
+    async function loadOverview() {
+      try {
+        const res = await authFetch('/api/library/overview');
+        overviewData = await res.json();
+        
+        // KPIs
+        document.getElementById('kpi-students').innerText = overviewData.counts.total_students;
+        document.getElementById('kpi-books').innerText = overviewData.counts.total_books;
+        document.getElementById('kpi-categories').innerText = overviewData.counts.total_categories;
+        document.getElementById('kpi-reserves').innerText = overviewData.counts.active_reserves;
+
+        // Populate target student picker for librarian
+        const pickerWrap = document.getElementById('dash-student-picker-wrap');
+        const picker = document.getElementById('dash-target-student');
+        if (currentUser && currentUser.role === 'librarian') {
+          pickerWrap.style.display = 'flex';
+          const prev = picker.value;
+          picker.innerHTML = overviewData.students.map(s => `<option value="${s.student_id}">${s.student_id}: ${s.name}</option>`).join('');
+          if (prev && overviewData.students.some(s => s.student_id === prev)) picker.value = prev;
+        } else {
+          pickerWrap.style.display = 'none';
+        }
+
+        renderBorrowedBooks();
+        renderBooksTable();
+
+        // Transactions Table
+        const tBody = document.getElementById('txns-table-body');
+        if (!overviewData.transactions || overviewData.transactions.length === 0) {
+          tBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">No transactions yet. Select a book above to borrow or reserve!</td></tr>`;
+        } else {
+          tBody.innerHTML = overviewData.transactions.map(t => `
+            <tr>
+              <td class="mono">#${t.txn_id}</td>
+              <td>${t.student_id} (${t.student_name})</td>
+              <td>${t.book_id}: ${t.book_title}</td>
+              <td><span class="badge ${t.action === 'issue' ? 'badge-approved' : (t.action === 'reserve' ? 'badge-reserve' : 'badge-denied')}">${t.action.toUpperCase()}</span></td>
+              <td style="color:var(--text-muted); font-size:12px;">${t.timestamp}</td>
+            </tr>
+          `).join('');
+        }
+
+        // Students Table
+        const sBody = document.getElementById('students-table-body');
+        sBody.innerHTML = overviewData.students.map(s => {
+          const held = (overviewData.borrowed_books || [])
+            .filter(bb => bb.student_id === s.student_id)
+            .map(bb => `${bb.book_id}: ${bb.title}`);
+          const heldLabel = held.length ? `${s.books_borrowed} (${held.join(', ')})` : '0 books';
+          return `
+          <tr>
+            <td class="mono" style="color:var(--primary); font-weight:700;">${s.student_id}</td>
+            <td>${s.name}</td>
+            <td>Semester ${s.semester}</td>
+            <td class="mono">${s.card_id}</td>
+            <td>${heldLabel}</td>
+            <td><span class="badge ${s.is_active ? 'badge-approved' : 'badge-denied'}">${s.is_active ? 'Active' : 'Inactive'}</span></td>
+            <td style="color:${s.has_overdue ? 'var(--error)' : 'var(--text-muted)'};">${s.has_overdue ? '₹' + s.fine_amount + ' (Overdue)' : '₹0.00'}</td>
+          </tr>
+        `;}).join('');
+
+        // Populate Unit 1 Selects
+        const u1S = document.getElementById('u1-student-select');
+        u1S.innerHTML = overviewData.students.map(s => `<option value="${s.student_id}">${s.student_id}: ${s.name}</option>`).join('');
+        u1S.disabled = currentUser && currentUser.role !== 'librarian';
+
+        const u1B = document.getElementById('u1-book-select');
+        u1B.innerHTML = overviewData.books.map(b => `<option value="${b.book_id}">${b.book_id}: ${b.title.substring(0,25)}...</option>`).join('');
+
+        runUnit1Evaluation();
+        if (currentUser && currentUser.role === 'librarian') {
+          runUnit2Analysis();
+        }
+      } catch (err) {
+        console.error("Overview error:", err);
+      }
+    }
+
+    function renderBorrowedBooks() {
+      if (!overviewData) return;
+      const isLib = currentUser && currentUser.role === 'librarian';
+      document.getElementById('borrowed-books-heading').innerText = isLib
+        ? 'Currently Issued Books & Content'
+        : 'My Borrowed Books & Content';
+      const listEl = document.getElementById('borrowed-books-list');
+      const items = overviewData.borrowed_books || [];
+      if (items.length === 0) {
+        listEl.innerHTML = `<div style="color:var(--text-muted); font-size:13px; padding:10px 0;">${
+          isLib
+            ? 'No books are currently issued. Use the catalog below to issue a book to a student.'
+            : "You haven't borrowed any books yet. Select a book from the catalog below to unlock and read its content!"
+        }</div>`;
+        return;
+      }
+      listEl.innerHTML = items.map(bb => `
+        <div style="background:#090e1a; border:1px solid var(--border); border-radius:12px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px;">
+            <div>
+              <div style="color:#fff; font-weight:700; font-size:15px;">${bb.book_id}: ${bb.title}</div>
+              <div style="color:var(--text-muted); font-size:12px; margin-top:2px;">By ${bb.author} · ${bb.category_name}${isLib ? ` · Held by ${bb.student_name} (${bb.student_id})` : ''}</div>
+            </div>
+            <button class="btn" style="padding:6px 12px; font-size:11px; background:var(--secondary);" onclick="returnBookAction('${bb.book_id}', '${bb.student_id}')">Return</button>
+          </div>
+          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:8px; padding:12px;">
+            <div style="color:var(--primary); font-size:10px; font-weight:700; letter-spacing:0.8px; margin-bottom:6px;">BOOK CONTENT & STUDY NOTES</div>
+            <pre style="white-space:pre-wrap; font-family:inherit; color:#e2e8f0; font-size:13px; line-height:1.5;">${bb.content}</pre>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBooksTable() {
+      if (!overviewData) return;
+      const targetSid = (currentUser && currentUser.role === 'librarian')
+        ? document.getElementById('dash-target-student').value
+        : (currentUser ? currentUser.student_id : null);
+
+      const query = (document.getElementById('book-search-input')?.value || '').trim().toLowerCase();
+      const bBody = document.getElementById('books-table-body');
+      bBody.innerHTML = overviewData.books.filter(b => {
+        if (!query) return true;
+        return b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query) || (b.category_name || '').toLowerCase().includes(query) || b.book_id.toLowerCase().includes(query);
+      }).map(b => {
+        const isOut = b.copies_available === 0;
+        const issues = overviewData.transactions.filter(t => t.student_id === targetSid && t.book_id === b.book_id && t.action === 'issue').length;
+        const returns = overviewData.transactions.filter(t => t.student_id === targetSid && t.book_id === b.book_id && t.action === 'return').length;
+        const hasBorrowed = issues > returns;
+
+        return `
+          <tr>
+            <td class="mono" style="color:var(--primary); font-weight:700;">${b.book_id}</td>
+            <td>${b.title}</td>
+            <td>${b.author}</td>
+            <td>${b.category_name}</td>
+            <td>${b.copies_total}</td>
+            <td><span class="badge ${isOut ? 'badge-denied' : 'badge-approved'}">${isOut ? '0 Out of Stock' : b.copies_available + ' In Stock'}</span></td>
+            <td>${b.demand_score} / 10.0</td>
+            <td style="display:flex; gap:6px;">
+              <button class="btn" style="padding:6px 10px; font-size:11px; background:${isOut ? 'var(--warning)' : 'var(--primary)'};" onclick="selectBookAction('${b.book_id}')">${isOut ? 'Reserve' : 'Select / Borrow'}</button>
+              ${hasBorrowed ? `<button class="btn" style="padding:6px 10px; font-size:11px; background:var(--secondary);" onclick="returnBookAction('${b.book_id}')">Return</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function selectBookAction(bookId) {
+      const targetSid = (currentUser && currentUser.role === 'librarian')
+        ? document.getElementById('dash-target-student').value
+        : null;
+      const res = await authFetch('/api/library/books/select', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ book_id: bookId, ...(targetSid ? { student_id: targetSid } : {}) })
+      });
+      const data = await res.json();
+      const banner = document.getElementById('book-action-banner');
+      banner.style.display = 'flex';
+      banner.className = data.status === 'denied' ? 'alert-banner' : 'alert-banner info';
+      banner.innerHTML = `<strong>${data.decision}:</strong>&nbsp;<span>${data.message}</span>`;
+      await loadOverview();
+    }
+
+    async function returnBookAction(bookId, explicitStudentId) {
+      const targetSid = explicitStudentId || ((currentUser && currentUser.role === 'librarian')
+        ? document.getElementById('dash-target-student').value
+        : null);
+      const res = await authFetch('/api/library/books/return', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ book_id: bookId, ...(targetSid ? { student_id: targetSid } : {}) })
+      });
+      const data = await res.json();
+      const banner = document.getElementById('book-action-banner');
+      banner.style.display = 'flex';
+      banner.className = 'alert-banner info';
+      banner.innerHTML = `<strong>RETURNED:</strong>&nbsp;<span>${data.message}</span>`;
+      await loadOverview();
+    }
+
+    // Unit 1: Logic
+    async function runUnit1Evaluation() {
+      const sid = document.getElementById('u1-student-select').value;
+      const bid = document.getElementById('u1-book-select').value;
+      const limit = parseInt(document.getElementById('u1-limit-select').value);
+
+      const res = await authFetch('/api/unit1/evaluate', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ student_id: sid, book_id: bid, max_borrow_limit: limit })
+      });
+      const data = await res.json();
+
+      document.getElementById('u1-results').style.display = 'block';
+
+      // Decision Banner
+      const bClass = data.decision === 'APPROVED_FOR_ISSUE' ? 'badge-approved' : (data.decision === 'ELIGIBLE_FOR_RESERVATION' ? 'badge-reserve' : 'badge-denied');
+      document.getElementById('u1-decision-banner').innerHTML = `
+        <div>
+          <span class="badge ${bClass}" style="font-size:14px; margin-bottom:6px;">${data.decision}</span>
+          <p style="margin-top:4px; font-size:13px; color:#fff;">${data.reason}</p>
+        </div>
+      `;
+
+      // Props Grid
+      const pGrid = document.getElementById('u1-props-grid');
+      pGrid.innerHTML = Object.entries(data.propositions).map(([k, p]) => `
+        <div class="kpi-card">
+          <div class="kpi-info">
+            <h4>PROPOSITION ${k} (${p.name})</h4>
+            <div class="val" style="color:${p.value ? 'var(--secondary)' : 'var(--error)'}; font-size:18px;">${p.value ? 'TRUE (1)' : 'FALSE (0)'}</div>
+            <small style="color:var(--text-muted); font-family:monospace;">${p.fact}</small>
+          </div>
+        </div>
+      `).join('');
+
+      // SymPy formulas
+      document.getElementById('u1-simplified-formulas').innerHTML = `
+        <div><strong style="color:var(--text-muted);">Issue Rule:</strong> <span class="mono" style="color:var(--primary);">${data.simplified_expressions.issue_rule_dnf}</span></div>
+        <div><strong style="color:var(--text-muted);">Reserve Rule:</strong> <span class="mono" style="color:var(--warning);">${data.simplified_expressions.reserve_rule_simplified}</span></div>
+        <div><strong style="color:var(--text-muted);">Eligibility Coverage:</strong> <span class="mono" style="color:var(--secondary);">${data.simplified_expressions.eligibility_coverage}</span></div>
+      `;
+
+      // Inference steps
+      document.getElementById('u1-inference-steps').innerHTML = data.inference_trace.map(s => `
+        <div style="background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:12px;">
+          <div style="color:var(--primary); font-weight:700; font-size:12px;">Step ${s.step}: ${s.rule}</div>
+          <div style="font-size:13px; color:#fff; margin:4px 0;">${s.statement}</div>
+          <div class="mono" style="color:var(--secondary); font-size:11px;">${s.symbolic}</div>
+        </div>
+      `).join('');
+
+      // Truth table
+      document.getElementById('u1-truth-table-body').innerHTML = data.truth_table.map(r => `
+        <tr class="${r.is_current_state ? 'highlight-row' : ''}">
+          <td>${r.row_id} ${r.is_current_state ? '➔ Current' : ''}</td>
+          <td style="color:${r.P ? 'var(--secondary)' : 'var(--error)'}">${r.P}</td>
+          <td style="color:${r.Q ? 'var(--secondary)' : 'var(--error)'}">${r.Q}</td>
+          <td style="color:${r.R ? 'var(--secondary)' : 'var(--error)'}">${r.R}</td>
+          <td style="color:${r.S ? 'var(--secondary)' : 'var(--error)'}">${r.S}</td>
+          <td>${r.issue}</td>
+          <td>${r.reserve}</td>
+          <td style="font-weight:700; color:${r.decision==='APPROVED_FOR_ISSUE'?'var(--secondary)':(r.decision==='ELIGIBLE_FOR_RESERVATION'?'var(--warning)':'var(--text-muted)')};">${r.decision}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Unit 2: Combinatorics
+    async function runUnit2Analysis() {
+      const n = parseInt(document.getElementById('u2-n').value);
+      const k = parseInt(document.getElementById('u2-k').value);
+      const ind = parseInt(document.getElementById('u2-ind').value);
+
+      const res = await authFetch('/api/unit2/analyze', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ n_books: n, k_select: k, induction_n: ind })
+      });
+      const data = await res.json();
+
+      document.getElementById('u2-perm').innerText = data.permutations_P_n_k.result;
+      document.getElementById('u2-perm-exp').innerText = data.permutations_P_n_k.evaluated_formula;
+      document.getElementById('u2-comb').innerText = data.combinations_C_n_k.result;
+      document.getElementById('u2-comb-exp').innerText = data.combinations_C_n_k.evaluated_formula;
+      document.getElementById('u2-stars').innerText = data.combinations_with_repetition.result;
+      document.getElementById('u2-stars-exp').innerText = data.combinations_with_repetition.evaluated_formula;
+
+      // WOP
+      document.getElementById('u2-wop-banner').innerHTML = `
+        <div>
+          <h4 style="color:var(--primary); font-size:15px; margin-bottom:4px;">Earliest Available Slot: #${data.well_ordering_principle.earliest_available_slot}</h4>
+          <p style="font-size:12px; color:#cbd5e1;">${data.well_ordering_principle.wop_application}</p>
+        </div>
+      `;
+
+      // Binomial
+      document.getElementById('u2-binomial-str').innerText = data.binomial_expansion.symbolic_expansion;
+      document.getElementById('u2-binomial-terms').innerHTML = data.binomial_expansion.terms.map(t => `
+        <div style="background:#0f172a; border:1px solid var(--border); border-radius:6px; padding:8px 12px; text-align:center;">
+          <div style="font-size:10px; color:var(--text-muted)">Term #${t.index}</div>
+          <div style="font-size:16px; font-weight:700; color:var(--secondary);">${t.coeff}</div>
+          <div class="mono" style="font-size:11px;">${t.term_str}</div>
+        </div>
+      `).join('');
+
+      // Induction
+      document.getElementById('u2-induction-steps').innerHTML = data.mathematical_induction.proof_steps.map(s => `
+        <div style="background:#0f172a; border:1px solid var(--border); border-radius:6px; padding:10px;">
+          <div style="color:var(--primary); font-weight:700; font-size:12px;">${s.phase}</div>
+          <div style="font-size:12px; color:#fff;">${s.description}</div>
+          <div class="mono" style="color:var(--warning); font-size:11px;">${s.algebraic_form}</div>
+        </div>
+      `).join('');
+    }
+
+    // Unit 3: Relations
+    async function runUnit3Analysis() {
+      const res = await authFetch('/api/unit3/analyze');
+      const data = await res.json();
+
+      // PHP Alerts
+      document.getElementById('u3-php-alerts').innerHTML = data.pigeon_hole_analysis.map(p => `
+        <div class="alert-banner">
+          <div>
+            <h4 style="color:var(--error); font-size:14px; margin-bottom:4px;">Pigeon-Hole Contention: ${p.book_title}</h4>
+            <p style="font-size:12px; color:#fff;">${p.alert_message}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Props chips
+      document.getElementById('u3-prop-chips').innerHTML = data.relation_properties.map(p => `
+        <span class="chip ${p.holds ? 'true' : 'false'}">${p.name}: ${p.holds ? 'Holds' : 'Violated'}</span>
+      `).join('');
+
+      // Partitions
+      document.getElementById('u3-partitions').innerHTML = data.equivalence_partitions.map(eq => `
+        <div style="background:#0f172a; border:1px solid var(--border); border-radius:6px; padding:8px 12px;">
+          <div style="color:var(--primary); font-size:11px; font-weight:700;">${eq.partition_label}</div>
+          <div style="font-size:12px; color:#fff;">${eq.students.join(', ')}</div>
+        </div>
+      `).join('');
+
+      // Hasse Image
+      document.getElementById('u3-hasse-img').src = "data:image/png;base64," + data.hasse_diagram_base64;
+
+      // Matrix Table
+      let matHtml = `<thead><tr><th>Student / Book</th>${data.zero_one_matrix.col_books.map(b => `<th>${b}</th>`).join('')}</tr></thead><tbody>`;
+      data.zero_one_matrix.row_students.forEach((s, idx) => {
+        matHtml += `<tr><td style="font-weight:700; color:var(--primary);">${s}</td>`;
+        data.zero_one_matrix.matrix[idx].forEach(v => {
+          matHtml += `<td style="color:${v===1?'var(--secondary)':'#475569'}; font-weight:${v===1?'700':'400'};">${v}</td>`;
+        });
+        matHtml += `</tr>`;
+      });
+      matHtml += `</tbody>`;
+      document.getElementById('u3-matrix-table').innerHTML = matHtml;
+
+      document.getElementById('u3-card-proof').innerText = data.card_function_analysis.formal_proof;
+    }
+
+    // Unit 4: Recurrences
+    async function runUnit4Forecast() {
+      const r = parseFloat(document.getElementById('u4-r').value);
+      const c = parseFloat(document.getElementById('u4-c').value);
+      const a0 = parseFloat(document.getElementById('u4-a0').value);
+      const c1 = parseFloat(document.getElementById('u4-c1').value);
+      const c2 = parseFloat(document.getElementById('u4-c2').value);
+      const n = parseInt(document.getElementById('u4-n').value);
+
+      const res = await authFetch('/api/unit4/forecast', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          first_order: { r, c, a0, n_periods: n },
+          second_order: { c1, c2, a0: 2.0, a1: 5.0, n_periods: n }
+        })
+      });
+      const data = await res.json();
+
+      document.getElementById('u4-fo-formula').innerText = data.first_order_result.closed_form_formula;
+      document.getElementById('u4-fo-steps').innerText = data.first_order_result.derivation_steps.join(' • ');
+
+      document.getElementById('u4-so-formula').innerText = data.second_order_result.closed_form_formula;
+      document.getElementById('u4-so-steps').innerText = data.second_order_result.derivation_steps.join(' • ');
+
+      // Plot Chart
+      const labels = data.first_order_result.forecast_series.map(p => `n=${p.period}`);
+      const d1 = data.first_order_result.forecast_series.map(p => p.value);
+      const d2 = data.second_order_result.forecast_series.map(p => p.value);
+
+      if (u4Chart) u4Chart.destroy();
+      const ctx = document.getElementById('u4-chart').getContext('2d');
+      u4Chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: '1st-Order Influx', data: d1, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.1)', tension: 0.3 },
+            { label: '2nd-Order Characteristic', data: d2, borderColor: '#34d399', backgroundColor: 'rgba(52,211,153,0.1)', tension: 0.3 }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: '#cbd5e1' } } },
+          scales: {
+            x: { grid: { color: '#334155' }, ticks: { color: '#94a3b8' } },
+            y: { grid: { color: '#334155' }, ticks: { color: '#94a3b8' } }
+          }
+        }
+      });
+    }
+
+    // Unit 5: Graphs
+    async function runUnit5Network() {
+      const res = await authFetch('/api/unit5/network');
+      u5Data = await res.json();
+
+      document.getElementById('u5-cut-val').innerText = u5Data.cut_points.length;
+      document.getElementById('u5-bridge-val').innerText = u5Data.bridges.length;
+      document.getElementById('u5-deg-val').innerText = u5Data.average_degree;
+      document.getElementById('u5-conn-val').innerText = u5Data.is_connected ? "Yes" : "No";
+
+      switchGraphPlot(0);
+
+      document.getElementById('u5-huffman-proof').innerText = u5Data.huffman_encoding.proof;
+      document.getElementById('u5-huffman-table').innerHTML = u5Data.huffman_encoding.codes.map(c => `
+        <tr>
+          <td class="mono" style="color:var(--primary); font-weight:700;">${c.book_id}</td>
+          <td>${c.title}</td>
+          <td>${c.demand_score}</td>
+          <td>${c.probability}</td>
+          <td><span class="mono" style="background:#0f172a; padding:3px 8px; border-radius:4px; border:1px solid var(--secondary); color:var(--secondary); font-weight:700;">${c.prefix_code}</span></td>
+          <td>${c.code_length} bits</td>
+        </tr>
+      `).join('');
+    }
+
+    function switchGraphPlot(idx) {
+      document.querySelectorAll('.segmented button').forEach((b, i) => b.classList.toggle('active', i === idx));
+      if (!u5Data) return;
+      if (idx === 0) document.getElementById('u5-plot-img').src = "data:image/png;base64," + u5Data.network_plot_base64;
+      if (idx === 1) document.getElementById('u5-plot-img').src = "data:image/png;base64," + u5Data.block_plot_base64;
+      if (idx === 2) document.getElementById('u5-plot-img').src = "data:image/png;base64," + u5Data.cut_point_plot_base64;
+    }
+
+    // Unit 6: Optimization
+    async function runUnit6Optimize() {
+      const lr = parseFloat(document.getElementById('u6-lr').value);
+      const iters = parseInt(document.getElementById('u6-iters').value);
+      const b = parseFloat(document.getElementById('u6-b').value);
+      const d1 = parseFloat(document.getElementById('u6-d1').value);
+      const d2 = parseFloat(document.getElementById('u6-d2').value);
+
+      const res = await authFetch('/api/unit6/optimize', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ learning_rate: lr, iterations: iters, budget_constraint: b, target_d1: d1, target_d2: d2 })
+      });
+      const data = await res.json();
+
+      document.getElementById('u6-cost-str').innerText = "Cost Function f(x) = " + data.symbolic_analysis.cost_function_str;
+      document.getElementById('u6-hessian-str').innerText = "Hessian Eigenvalues λ = " + data.symbolic_analysis.hessian_eigenvalues.join(', ');
+      document.getElementById('u6-convex-exp').innerText = data.symbolic_analysis.convexity_interpretation;
+
+      document.getElementById('u6-lagrange-banner').innerHTML = `
+        <div>
+          <h4 style="color:#fff; font-size:14px; margin-bottom:4px;">Lagrange Multipliers Constrained Optimum: x₁* = ${data.lagrange_multipliers.optimal_x1}, x₂* = ${data.lagrange_multipliers.optimal_x2} (λ* = ${data.lagrange_multipliers.lambda_shadow_price})</h4>
+          <p style="font-size:12px; color:#cbd5e1;">${data.lagrange_multipliers.derivation_steps.join(' • ')}</p>
+        </div>
+      `;
+
+      document.getElementById('u6-contour-img').src = "data:image/png;base64," + data.convergence_contour_plot_base64;
+
+      // Loss chart
+      if (u6Chart) u6Chart.destroy();
+      const ctx = document.getElementById('u6-chart').getContext('2d');
+      u6Chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: data.gradient_descent.loss_history.map((_, i) => `t=${i}`),
+          datasets: [{
+            label: 'Cost Function Loss f(x)',
+            data: data.gradient_descent.loss_history,
+            borderColor: '#38bdf8',
+            backgroundColor: 'rgba(56, 189, 248, 0.15)',
+            fill: true,
+            tension: 0.2
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: '#cbd5e1' } } },
+          scales: {
+            x: { grid: { color: '#334155' }, ticks: { color: '#94a3b8' } },
+            y: { grid: { color: '#334155' }, ticks: { color: '#94a3b8' } }
+          }
+        }
+      });
+    }
+
+    // Wait for login on load
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('login-overlay').style.display = 'flex';
+    });
+  </script>
+</body>
+</html>
