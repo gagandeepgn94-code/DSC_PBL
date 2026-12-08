@@ -1,120 +1,127 @@
 # Mathematical Modelling & AI-Based Optimization of an Intelligent Library Management System
-**Course:** Discrete Structures for Computing (UE25CS2301)  
-**Project Type:** College Project-Based Learning (PBL) Monorepo Application  
+
+**Course:** Discrete Structures for Computing (`UE25CS2301`)  
+**Project Type:** College Project-Based Learning (PBL) Full-Stack Monorepo Application  
 
 ---
 
-## 🏛️ Project Architecture Overview
+## 🏛️ Project Architecture
 
-This monorepo contains a complete, production-grade full-stack system bridging the core pillars of **Discrete Mathematics** with modern **Applied AI and Numerical Optimization**:
+This monorepo connects the core pillars of **Discrete Mathematics** with **Applied AI & Numerical Optimization** across a FastAPI + SQLite backend, a responsive Flutter (Web + Android) frontend, and a built-in HTML/Chart.js web client (`/app`).
 
-```
+```text
 DSC_PBL/
+├── README.md
+├── PROJECT_DOCUMENTATION.md
 ├── backend/
-│   ├── database.py             # SQLite library.db seeded across students, categories, books, txns
-│   ├── main.py                 # FastAPI ASGI entrypoint with CORS, Swagger UI & Overview API
-│   ├── requirements.txt        # Python dependencies (FastAPI, SymPy, NumPy, SciPy, NetworkX, Matplotlib)
-│   ├── Dockerfile              # Containerized Docker build ready for AWS EC2 / ECS deployment
+│   ├── database.py                 # SQLite schema & seed data (students, categories, books, users, txns)
+│   ├── main.py                     # FastAPI entrypoint, CORS, Overview, Book Select/Return, /app Web UI
+│   ├── requirements.txt            # FastAPI, Uvicorn, SymPy, NumPy, SciPy, NetworkX, Matplotlib, Pytest
+│   ├── Dockerfile                  # Python 3.12-slim container for AWS EC2 deployment
+│   ├── static/
+│   │   └── index.html              # Built-in obsidian-glass Web UI served at /app
 │   ├── routers/
-│   │   ├── unit1_logic.py          # Unit 1: Propositional Logic & Inference (Modus Ponens, Truth Tables)
-│   │   ├── unit2_combinatorics.py  # Unit 2: Counting, Combinatorics, Binomial Theorem, Induction & WOP
-│   │   ├── unit3_relations.py      # Unit 3: Relations, Functions, Equivalence Partitions, PHP & Hasse Diagram
-│   │   ├── unit4_recurrence.py     # Unit 4: 1st & 2nd-Order Recurrence Solvers & Circulation Forecasting
-│   │   ├── unit5_graph.py          # Unit 5: Graph Theory, Cut-Points, Bridges, Blocks & Huffman Coding
-│   │   └── unit6_optimization.py   # Unit 6: Multivariable Calculus, Hessian Convexity, Lagrange & GD
+│   │   ├── auth.py                 # PBKDF2 + HMAC-SHA256 Bearer auth & RBAC (librarian / student)
+│   │   ├── unit1_logic.py          # Unit 1: Propositional Logic, SymPy DNF/CNF, Modus Ponens, Truth Table
+│   │   ├── unit2_combinatorics.py  # Unit 2: Counting, Binomial Theorem, Induction & Well-Ordering
+│   │   ├── unit3_relations.py      # Unit 3: Zero-One Matrix, Equivalence, Bijection, PHP & Hasse Diagram
+│   │   ├── unit4_recurrence.py     # Unit 4: 1st & 2nd-Order Recurrence Solvers & Forecasting
+│   │   ├── unit5_graph.py          # Unit 5: NetworkX Topology, Cut-Points, Bridges, Blocks & Huffman
+│   │   └── unit6_optimization.py   # Unit 6: Symbolic Gradient, Hessian, Lagrange & Gradient Descent
 │   └── tests/
-│       └── test_endpoints.py       # Automated 10-test suite verifying HTTP 200 & mathematical outputs
+│       └── test_endpoints.py       # 12 automated pytest tests (auth, RBAC, book actions, Units 1–6)
 │
-└── frontend/                   # Responsive Flutter application (Android + Web)
-    ├── pubspec.yaml            # Flutter packages: http, fl_chart, provider, intl
-    ├── web/                    # Web runner & PWA manifest
-    ├── android/                # Android manifest & permissions
+└── frontend/                       # Flutter Material 3 application (Web + Android)
+    ├── pubspec.yaml                # http, fl_chart, provider, intl, cupertino_icons
+    ├── analysis_options.yaml       # Analyzer rules
+    ├── web/                        # Web runner & PWA manifest
+    ├── android/                    # Android Gradle & Manifest config
+    ├── test/
+    │   └── widget_test.dart        # Flutter widget smoke test
     └── lib/
         ├── main.dart
         ├── theme/app_theme.dart
         ├── services/api_service.dart
         ├── providers/library_provider.dart
-        ├── models/             # Strongly-typed data models for all 6 units
-        ├── widgets/            # KPI cards, section headers, Base64 image viewers
-        └── screens/            # 7 interactive screens (Dashboard + Units 1 to 6)
+        ├── models/                 # Auth, Overview/BorrowedBook, and Units 1–6 models
+        ├── widgets/                # KpiCard, SectionHeader, Base64ImageViewer
+        └── screens/                # LoginScreen, MainNavigationScaffold, Dashboard + Units 1–6
 ```
+
+---
+
+## 🔐 Roles, Login & Real Book Selection
+
+The system enforces **Role-Based Access Control (RBAC)** using PBKDF2-HMAC-SHA256 hashed passwords and HMAC-SHA256 Bearer tokens (`/api/auth/login`, `/api/auth/me`):
+
+| Role | Username | Password | Capabilities |
+| :--- | :--- | :--- | :--- |
+| **Librarian** | `admin` | `admin123` | Full Dashboard (all students, transactions, issued book content), issue/reserve/return books for any student, and access to all **Units 1–6**. |
+| **Student** | `s101`–`s108` *(e.g. `s101`, `s103`)* | `student123` | Scoped Dashboard (own profile, transactions, **My Borrowed Books & Content** reader), select/borrow/reserve/return books, and **Unit 1: Logic Desk** (locked to own `student_id`). Blocked (`403 Forbidden`) from Units 2–6. |
+
+- **Zero Fake Transactions:** `transactions` starts empty on fresh DB initialization (`books_borrowed = 0`, `copies_available == copies_total`).
+- **Book Selection & Content Unlock:** Selecting a book (`POST /api/library/books/select`) runs Unit 1 logic ($P \land Q \land R \land S$). Approved borrows decrement `copies_available` and unlock the book's full study notes (`content`) directly on the student's Dashboard. Returning a book (`POST /api/library/books/return`) restores stock.
 
 ---
 
 ## 📐 Discrete Mathematics Mapping (6 Course Units)
 
-| Unit | Syllabus Core Topic | Library Management Application | Mathematical Engine |
+| Unit | Syllabus Topic | Library Application | Mathematical Engine |
 | :--- | :--- | :--- | :--- |
-| **Unit 1** | **Propositional Logic & Inference** | Automated borrowing & reservation eligibility policy | Evaluates $P$ (active), $Q$ (in stock), $R$ (no overdue), $S$ (under limit). SymPy simplifies Boolean expressions into DNF/CNF. Solves 16-row Truth Table and traces step-by-step Modus Ponens $[(A \to B) \land A] \vdash B$. |
-| **Unit 2** | **Counting & Combinatorics** | Inventory allocation, acquisitions & proof verification | Computes Sum & Product rules, $P(n,k)$, $C(n,k)$, combinations with repetition $\binom{n+k-1}{k}$, SymPy Binomial expansion $(x+y)^k$. Validates Mathematical Induction $\sum_{i=1}^n i = \frac{n(n+1)}{2}$ and demonstrates Well Ordering Principle for earliest slot scheduling. |
-| **Unit 3** | **Relations, Functions & Posets** | Student-Book interaction, student partitions & subject poset | Computes Student $\times$ Book Zero-One matrix. Validates Reflexivity, Symmetry, Antisymmetry, Transitivity on same-semester equivalence relation. Verifies Bijective Card mapping $f$ and $f^{-1}$. Detects Pigeon-Hole Principle bottlenecks ($N > k$). Renders Hasse Diagram of category poset using `networkx.transitive_reduction`. |
-| **Unit 4** | **Recurrence Relations** | Long-term inventory accumulation & circulation velocity | Solves 1st-order linear recurrence $a_n = r a_{n-1} + c$. Solves 2nd-order linear homogeneous recurrence $a_n = c_1 a_{n-1} + c_2 a_{n-2}$ via characteristic equations ($r^2 - c_1 r - c_2 = 0$) handling distinct, repeated, and complex roots. Renders interactive `fl_chart` time-series. |
-| **Unit 5** | **Graph Theory & Huffman Coding** | Library network topology, vulnerabilities & data compression | Builds NetworkX graph (Books, Authors, Students, Sections). Calculates degree sequences, connectedness, cut-points (articulation points), bridges, and biconnected components (blocks). Generates Base64 plots for main network, blocks, and vulnerabilities. Implements greedy Huffman Binary Prefix Coding with entropy calculation. |
-| **Unit 6** | **Math for AI & Optimization** | Budget allocation & acquisition score optimization | Formulates multivariable quadratic cost function $f(x_1, x_2)$. SymPy computes symbolic Gradient $\nabla f$ and Hessian $H$. Calculates eigenvalues to guarantee strict convexity ($\lambda_i > 0$). Solves constrained allocation via Lagrange Multipliers ($\nabla \mathcal{L} = 0$). Executes Gradient Descent with loss history curve and contour trajectory plot. |
+| **Unit 1** | **Propositional Logic & Inference** | Borrowing & reservation eligibility | Evaluates $P$ (active), $Q$ (in stock), $R$ (no overdue/fines), $S$ (under limit). `SymPy` simplifies DNF/CNF expressions, traces **Modus Ponens**, and generates the 16-row truth table. |
+| **Unit 2** | **Counting & Combinatorics** | Inventory & slot scheduling | Sum & Product rules, $P(n,k)$, $C(n,k)$, combinations with repetition, `SymPy` Binomial expansion $(x+y)^k$, **Mathematical Induction** ($\sum_{i=1}^n i = \frac{n(n+1)}{2}$), and **Well-Ordering Principle** earliest slot finder. |
+| **Unit 3** | **Relations, Functions & Posets** | Patron-book matrix & category hierarchy | Student $\times$ Book Zero-One matrix, same-semester equivalence classes, `student_id ↔ card_id` bijection check, **Pigeon-Hole Principle** contention alerts, and `networkx.transitive_reduction` **Hasse Diagram**. |
+| **Unit 4** | **Recurrence Relations** | Inventory & circulation forecasting | Solves 1st-order ($a_n = r a_{n-1} + c$) and 2nd-order ($a_n = c_1 a_{n-1} + c_2 a_{n-2}$) recurrences via characteristic equations (distinct, repeated, complex roots) with `fl_chart` / Chart.js plots. |
+| **Unit 5** | **Graph Theory & Huffman Coding** | Network resilience & prefix codes | `NetworkX` graph connecting books, authors, students, and sections; computes degree sequence, cut-points, bridges, biconnected blocks, and **Huffman Prefix Codes** with Shannon entropy $H(X)$. |
+| **Unit 6** | **Math for AI & Optimization** | Budget allocation & loss minimization | `SymPy` symbolic gradient $\nabla f$ and Hessian $H$, eigenvalue convexity check, **Lagrange Multipliers** constrained optimum, and **Gradient Descent** with 2D contour & convergence plots. |
 
 ---
 
-## 🚀 Backend Setup & Execution
+## 🚀 Setup & Running Locally
 
-### 1. Local Environment
-```bash
+### 1. Backend (FastAPI + SQLite)
+```powershell
 cd backend
 python -m venv venv
-# Windows:
-.\venv\Scripts\activate
-# Linux/macOS:
-source venv/bin/activate
-
+.\venv\Scripts\activate          # Windows (Linux/macOS: source venv/bin/activate)
 pip install -r requirements.txt
+
+python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+- **Built-in Web UI:** [http://127.0.0.1:8000/app](http://127.0.0.1:8000/app)
+- **Swagger API Docs:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+- **ReDoc:** [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
+
+### 2. Frontend (Flutter Web / Android)
+```powershell
+cd frontend
+flutter pub get
+flutter run -d chrome --web-port 3000
+# Or for Android emulator/device (set BaseURL to http://10.0.2.2:8000 in AppBar settings):
+flutter run -d android
 ```
 
-### 2. Run ASGI Server (Uvicorn)
-```bash
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-```
-- Interactive Swagger UI: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-- Interactive ReDoc: [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
-- System Status: [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+---
 
-### 3. Run Automated Pytest Suite
-```bash
-pytest backend/tests/test_endpoints.py -v
+## 🧪 Verification
+
+```powershell
+# Backend tests (12 passed)
+python -m pytest backend/tests/test_endpoints.py -v
+
+# Flutter static analysis & widget test
+cd frontend
+flutter analyze
+flutter test
 ```
-All 10 tests across all 7 endpoints execute with 100% pass rate.
 
 ---
 
 ## 🐳 Docker & AWS EC2 Deployment
 
-### 1. Build & Run Docker Container
 ```bash
 cd backend
 docker build -t library-optimizer-backend .
 docker run -d -p 8000:8000 --name library-api library-optimizer-backend
 ```
-
-### 2. Deploy to AWS EC2
-1. Launch an Ubuntu 22.04 / Amazon Linux 2023 EC2 instance (t3.small or t3.medium).
-2. Configure Security Group inbound rules: Allow TCP Port `8000` (or `80`/`443` via Nginx reverse proxy).
-3. Clone repository and run `docker build` & `docker run` as shown above.
-4. Access live API at `http://<EC2-PUBLIC-IP>:8000/docs`.
-
----
-
-## 📱 Flutter Frontend Setup & Execution
-
-The frontend is built with Flutter (Material 3), supporting Web, Android, and Desktop.
-
-### 1. Run Flutter Web
-```bash
-cd frontend
-flutter pub get
-flutter run -d chrome
-```
-
-### 2. Run Android App / Emulator
-```bash
-cd frontend
-flutter run -d android
-```
-*(Note: To connect the Android Emulator to local backend, tap the Settings icon in the AppBar and set BaseURL to `http://10.0.2.2:8000`).*
+Expose TCP port `8000` in your EC2 Security Group and open `http://<EC2-PUBLIC-IP>:8000/app` or `/docs`.
