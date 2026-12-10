@@ -69,7 +69,7 @@ class _Unit6OptimizationScreenState extends State<Unit6OptimizationScreen> {
                 children: [
                   const Text(
                     "Optimizer Hyperparameters & Budget Constraints",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -141,7 +141,7 @@ class _Unit6OptimizationScreenState extends State<Unit6OptimizationScreen> {
                       children: [
                         const Text(
                           "SymPy Symbolic Calculus Analysis",
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -185,7 +185,7 @@ class _Unit6OptimizationScreenState extends State<Unit6OptimizationScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: const Color(0xFF1E1B4B),
+                color: const Color(0xFFEEF2FF),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: const Color(0xFF818CF8), width: 1.5),
               ),
@@ -197,7 +197,7 @@ class _Unit6OptimizationScreenState extends State<Unit6OptimizationScreen> {
                     children: [
                       const Text(
                         "Constrained Optimization (Lagrange Multipliers)",
-                        style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                        style: TextStyle(color: Color(0xFF0F172A), fontSize: 16, fontWeight: FontWeight.bold),
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -206,8 +206,7 @@ class _Unit6OptimizationScreenState extends State<Unit6OptimizationScreen> {
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
-                          "Constraint: ${res.lagrangeMultipliers.constraintEquation}",
-                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
+                          "Constraint: ${res.lagrangeMultipliers.constraintEquation}", style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
                         ),
                       ),
                     ],
@@ -231,7 +230,7 @@ class _Unit6OptimizationScreenState extends State<Unit6OptimizationScreen> {
                   const SizedBox(height: 14),
                   ...res.lagrangeMultipliers.derivationSteps.map((st) => Padding(
                         padding: const EdgeInsets.symmetric(vertical: 2.0),
-                        child: Text(st, style: const TextStyle(color: Color(0xFFC7D2FE), fontSize: 11)),
+                        child: Text(st, style: const TextStyle(color: Color(0xFF3730A3), fontSize: 11)),
                       )),
                 ],
               ),
@@ -302,7 +301,7 @@ class _Unit6OptimizationScreenState extends State<Unit6OptimizationScreen> {
           Expanded(
             child: Text(
               formula,
-              style: const TextStyle(color: Colors.white, fontFamily: 'monospace', fontSize: 12),
+              style: const TextStyle(color: Color(0xFF0F172A), fontFamily: 'monospace', fontSize: 12),
             ),
           ),
         ],
@@ -314,7 +313,7 @@ class _Unit6OptimizationScreenState extends State<Unit6OptimizationScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFF0F172A),
+        color: const Color(0xFFF1F5F9),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
@@ -339,8 +338,8 @@ class _Unit6OptimizationScreenState extends State<Unit6OptimizationScreen> {
         gridData: FlGridData(
           show: true,
           drawVerticalLine: true,
-          getDrawingHorizontalLine: (value) => const FlLine(color: Color(0xFF334155), strokeWidth: 0.8),
-          getDrawingVerticalLine: (value) => const FlLine(color: Color(0xFF334155), strokeWidth: 0.8),
+          getDrawingHorizontalLine: (value) => const FlLine(color: Color(0xFFE2E8F0), strokeWidth: 0.8),
+          getDrawingVerticalLine: (value) => const FlLine(color: Color(0xFFE2E8F0), strokeWidth: 0.8),
         ),
         titlesData: FlTitlesData(
           rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),

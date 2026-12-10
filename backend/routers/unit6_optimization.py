@@ -206,9 +206,9 @@ def optimize_library_budget(req: OptimizeRequest):
 
     # 6. Headless Matplotlib Contour & Convergence Plot
     fig, (ax_contour, ax_loss) = plt.subplots(1, 2, figsize=(13, 6), dpi=150)
-    fig.patch.set_facecolor('#0f172a')
-    ax_contour.set_facecolor('#1e293b')
-    ax_loss.set_facecolor('#1e293b')
+    fig.patch.set_facecolor('#ffffff')
+    ax_contour.set_facecolor('#f8fafc')
+    ax_loss.set_facecolor('#f8fafc')
 
     # Grid for contours
     traj_x1s = [t.x1 for t in trajectory]
@@ -226,7 +226,7 @@ def optimize_library_budget(req: OptimizeRequest):
 
     # Contour plot
     cs = ax_contour.contour(X_grid, Y_grid, Z_grid, levels=20, cmap='viridis', alpha=0.7)
-    ax_contour.clabel(cs, inline=True, fontsize=7, fmt='%.0f', colors='#94a3b8')
+    ax_contour.clabel(cs, inline=True, fontsize=7, fmt='%.0f', colors='#475569')
 
     # Budget constraint line: x1 + x2 = B => x2 = B - x1
     x_line = np.linspace(min_x, max_x, 100)
@@ -246,18 +246,18 @@ def optimize_library_budget(req: OptimizeRequest):
     # Constrained optimum
     ax_contour.scatter([opt_x1], [opt_x2], color='#a855f7', s=130, marker='D', zorder=6, label=f'Lagrange Opt ({opt_x1}, {opt_x2})')
 
-    ax_contour.set_title("Optimization Landscape & GD Trajectory", color='#f8fafc', fontsize=11, fontweight='bold', pad=10)
-    ax_contour.set_xlabel("AI/CS Budget (x₁)", color='#cbd5e1', fontsize=9)
-    ax_contour.set_ylabel("Discrete Math Budget (x₂)", color='#cbd5e1', fontsize=9)
-    ax_contour.tick_params(colors='#94a3b8', labelsize=8)
-    ax_contour.legend(facecolor='#1e293b', edgecolor='#475569', labelcolor='#e2e8f0', fontsize=8, loc='upper left')
+    ax_contour.set_title("Optimization Landscape & GD Trajectory", color='#0f172a', fontsize=11, fontweight='bold', pad=10)
+    ax_contour.set_xlabel("AI/CS Budget (x₁)", color='#334155', fontsize=9)
+    ax_contour.set_ylabel("Discrete Math Budget (x₂)", color='#334155', fontsize=9)
+    ax_contour.tick_params(colors='#475569', labelsize=8)
+    ax_contour.legend(facecolor='#ffffff', edgecolor='#cbd5e1', labelcolor='#0f172a', fontsize=8, loc='upper left')
 
     # Loss Curve Plot
     ax_loss.plot(range(len(loss_history)), loss_history, color='#38bdf8', linewidth=2.5, marker='o', markersize=3)
-    ax_loss.set_title(f"Loss Convergence (α = {alpha})", color='#f8fafc', fontsize=11, fontweight='bold', pad=10)
-    ax_loss.set_xlabel("Iteration", color='#cbd5e1', fontsize=9)
-    ax_loss.set_ylabel("Cost Function Value f(x)", color='#cbd5e1', fontsize=9)
-    ax_loss.tick_params(colors='#94a3b8', labelsize=8)
+    ax_loss.set_title(f"Loss Convergence (α = {alpha})", color='#0f172a', fontsize=11, fontweight='bold', pad=10)
+    ax_loss.set_xlabel("Iteration", color='#334155', fontsize=9)
+    ax_loss.set_ylabel("Cost Function Value f(x)", color='#334155', fontsize=9)
+    ax_loss.tick_params(colors='#475569', labelsize=8)
     ax_loss.grid(True, linestyle=':', alpha=0.3, color='#64748b')
 
     plt.tight_layout()

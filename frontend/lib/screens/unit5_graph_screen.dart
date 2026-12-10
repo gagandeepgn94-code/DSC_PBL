@@ -126,7 +126,7 @@ class _Unit5GraphScreenState extends State<Unit5GraphScreen> {
                       children: [
                         const Icon(Icons.shield_outlined, color: AppTheme.error),
                         const SizedBox(width: 8),
-                        const Text("Vulnerability Analysis: Articulation Points & Bridges", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Colors.white)),
+                        const Text("Vulnerability Analysis: Articulation Points & Bridges", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF0F172A))),
                       ],
                     ),
                     const SizedBox(height: 12),
@@ -208,7 +208,7 @@ class _Unit5GraphScreenState extends State<Unit5GraphScreen> {
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: DataTable(
-                        headingRowColor: WidgetStateProperty.all(const Color(0xFF0F172A)),
+                        headingRowColor: WidgetStateProperty.all(const Color(0xFFF1F5F9)),
                         columns: const [
                           DataColumn(label: Text("Book ID", style: TextStyle(fontWeight: FontWeight.bold))),
                           DataColumn(label: Text("Title", style: TextStyle(fontWeight: FontWeight.bold))),
@@ -227,7 +227,7 @@ class _Unit5GraphScreenState extends State<Unit5GraphScreen> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF0F172A),
+                                  color: const Color(0xFFF1F5F9),
                                   borderRadius: BorderRadius.circular(4),
                                   border: Border.all(color: AppTheme.secondary),
                                 ),
@@ -254,7 +254,7 @@ class _Unit5GraphScreenState extends State<Unit5GraphScreen> {
 
   Widget _buildMetricCard(String title, String val, Color color) {
     return Card(
-      color: const Color(0xFF131C2E),
+      color: const Color(0xFFF8FAFC),
       child: Padding(
         padding: const EdgeInsets.all(14.0),
         child: Column(

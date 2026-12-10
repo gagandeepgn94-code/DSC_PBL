@@ -70,7 +70,7 @@ class _Unit2CombinatoricsScreenState extends State<Unit2CombinatoricsScreen> {
                 children: [
                   const Text(
                     "Combinatorial Parameters & Allocation Config",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -179,7 +179,7 @@ class _Unit2CombinatoricsScreenState extends State<Unit2CombinatoricsScreen> {
                         children: [
                           const Text("Disjoint Sum Rule", style: TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold)),
                           const SizedBox(height: 4),
-                          Text("${res.sumRule['explanation'] ?? ''}", style: const TextStyle(color: Colors.white, fontSize: 13)),
+                          Text("${res.sumRule['explanation'] ?? ''}", style: const TextStyle(color: Color(0xFF0F172A), fontSize: 13)),
                           const SizedBox(height: 8),
                           Text("Total Choices = ${res.sumRule['result']}", style: const TextStyle(color: AppTheme.secondary, fontSize: 16, fontWeight: FontWeight.bold)),
                         ],
@@ -197,7 +197,7 @@ class _Unit2CombinatoricsScreenState extends State<Unit2CombinatoricsScreen> {
                         children: [
                           const Text("Curriculum Product Rule", style: TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold)),
                           const SizedBox(height: 4),
-                          Text("${res.productRule['explanation'] ?? ''}", style: const TextStyle(color: Colors.white, fontSize: 13)),
+                          Text("${res.productRule['explanation'] ?? ''}", style: const TextStyle(color: Color(0xFF0F172A), fontSize: 13)),
                           const SizedBox(height: 8),
                           Text("Total Bundles = ${res.productRule['result']}", style: const TextStyle(color: AppTheme.secondary, fontSize: 16, fontWeight: FontWeight.bold)),
                         ],
@@ -227,7 +227,7 @@ class _Unit2CombinatoricsScreenState extends State<Unit2CombinatoricsScreen> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF0F172A),
+                        color: const Color(0xFFF1F5F9),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Row(
@@ -237,7 +237,7 @@ class _Unit2CombinatoricsScreenState extends State<Unit2CombinatoricsScreen> {
                           Expanded(
                             child: Text(
                               "Expansion: ${res.binomialExpansion['symbolic_expansion'] ?? ''}",
-                              style: const TextStyle(fontFamily: 'monospace', color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
+                              style: const TextStyle(fontFamily: 'monospace', color: Color(0xFF0F172A), fontWeight: FontWeight.bold, fontSize: 14),
                             ),
                           ),
                         ],
@@ -252,9 +252,9 @@ class _Unit2CombinatoricsScreenState extends State<Unit2CombinatoricsScreen> {
                             margin: const EdgeInsets.only(right: 12),
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF131C2E),
+                              color: const Color(0xFFF8FAFC),
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: const Color(0xFF334155)),
+                              border: Border.all(color: const Color(0xFFE2E8F0)),
                             ),
                             child: Column(
                               children: [
@@ -267,7 +267,7 @@ class _Unit2CombinatoricsScreenState extends State<Unit2CombinatoricsScreen> {
                                 const SizedBox(height: 2),
                                 Text(
                                   "${term['term_str']}",
-                                  style: const TextStyle(color: Colors.white, fontFamily: 'monospace', fontSize: 12),
+                                  style: const TextStyle(color: Color(0xFF0F172A), fontFamily: 'monospace', fontSize: 12),
                                 ),
                               ],
                             ),
@@ -297,7 +297,7 @@ class _Unit2CombinatoricsScreenState extends State<Unit2CombinatoricsScreen> {
                       children: [
                         const Text(
                           "Induction Proof Steps",
-                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -316,9 +316,9 @@ class _Unit2CombinatoricsScreenState extends State<Unit2CombinatoricsScreen> {
                         margin: const EdgeInsets.symmetric(vertical: 6),
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF0F172A),
+                          color: const Color(0xFFF1F5F9),
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: const Color(0xFF334155)),
+                          border: Border.all(color: const Color(0xFFE2E8F0)),
                         ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -331,7 +331,7 @@ class _Unit2CombinatoricsScreenState extends State<Unit2CombinatoricsScreen> {
                                 children: [
                                   Text(step['phase'] ?? '', style: const TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold, fontSize: 13)),
                                   const SizedBox(height: 2),
-                                  Text(step['description'] ?? '', style: const TextStyle(color: Colors.white, fontSize: 12)),
+                                  Text(step['description'] ?? '', style: const TextStyle(color: Color(0xFF0F172A), fontSize: 12)),
                                   const SizedBox(height: 4),
                                   Text(step['algebraic_form'] ?? '', style: const TextStyle(color: AppTheme.warning, fontFamily: 'monospace', fontSize: 12)),
                                 ],
@@ -390,7 +390,7 @@ class _Unit2CombinatoricsScreenState extends State<Unit2CombinatoricsScreen> {
           children: [
             Text(title, style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 14)),
             Text(formula, style: const TextStyle(color: Color(0xFF94A3B8), fontFamily: 'monospace', fontSize: 12)),
-            Text(result, style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold)),
+            Text(result, style: const TextStyle(color: Color(0xFF0F172A), fontSize: 26, fontWeight: FontWeight.bold)),
             Text(detail, style: const TextStyle(color: Color(0xFF64748B), fontSize: 11)),
           ],
         ),
@@ -405,7 +405,7 @@ class _Unit2CombinatoricsScreenState extends State<Unit2CombinatoricsScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF1E1B4B),
+        color: const Color(0xFFEEF2FF),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: const Color(0xFF6366F1), width: 1.5),
       ),
@@ -433,12 +433,12 @@ class _Unit2CombinatoricsScreenState extends State<Unit2CombinatoricsScreen> {
               children: [
                 const Text(
                   "Well Ordering Principle (WOP) Scheduler",
-                  style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                  style: TextStyle(color: Color(0xFF0F172A), fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   wop['wop_application'] ?? '',
-                  style: const TextStyle(color: Color(0xFFC7D2FE), fontSize: 13),
+                  style: const TextStyle(color: Color(0xFF3730A3), fontSize: 13),
                 ),
                 const SizedBox(height: 8),
                 Wrap(

@@ -92,7 +92,7 @@ class _Unit3RelationsScreenState extends State<Unit3RelationsScreen> {
                             ],
                           ),
                           const SizedBox(height: 4),
-                          Text(php.alertMessage, style: const TextStyle(color: Colors.white, fontSize: 13)),
+                          Text(php.alertMessage, style: const TextStyle(color: Color(0xFF0F172A), fontSize: 13)),
                         ],
                       ),
                     ),
@@ -114,7 +114,7 @@ class _Unit3RelationsScreenState extends State<Unit3RelationsScreen> {
                       children: [
                         const Text(
                           "Same-Semester Relation R = {(s₁, s₂) | sem(s₁) = sem(s₂)}",
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -176,16 +176,16 @@ class _Unit3RelationsScreenState extends State<Unit3RelationsScreen> {
                         return Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF0F172A),
+                            color: const Color(0xFFF1F5F9),
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: const Color(0xFF334155)),
+                            border: Border.all(color: const Color(0xFFE2E8F0)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(eq.partitionLabel, style: const TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold, fontSize: 12)),
                               const SizedBox(height: 2),
-                              Text(eq.students.join(", "), style: const TextStyle(color: Colors.white, fontSize: 12)),
+                              Text(eq.students.join(", "), style: const TextStyle(color: Color(0xFF0F172A), fontSize: 12)),
                             ],
                           ),
                         );
@@ -214,7 +214,7 @@ class _Unit3RelationsScreenState extends State<Unit3RelationsScreen> {
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: DataTable(
-                  headingRowColor: WidgetStateProperty.all(const Color(0xFF0F172A)),
+                  headingRowColor: WidgetStateProperty.all(const Color(0xFFF1F5F9)),
                   columns: [
                     const DataColumn(label: Text("Student / Book", style: TextStyle(fontWeight: FontWeight.bold))),
                     ...res.zeroOneMatrix.colBooks.map((b) => DataColumn(
@@ -266,14 +266,14 @@ class _Unit3RelationsScreenState extends State<Unit3RelationsScreen> {
                         const SizedBox(width: 10),
                         const Text(
                           "Function Analysis: f: StudentID → CardID (Bijective Mapping)",
-                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
                         ),
                       ],
                     ),
                     const SizedBox(height: 12),
                     Text(
                       res.cardFunctionAnalysis.formalProof,
-                      style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 13),
+                      style: const TextStyle(color: Color(0xFF475569), fontSize: 13),
                     ),
                     const SizedBox(height: 14),
                     Wrap(

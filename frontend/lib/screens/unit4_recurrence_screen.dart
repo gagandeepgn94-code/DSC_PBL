@@ -82,7 +82,7 @@ class _Unit4RecurrenceScreenState extends State<Unit4RecurrenceScreen> {
                 children: [
                   const Text(
                     "Recurrence Relation Parameters",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -203,7 +203,7 @@ class _Unit4RecurrenceScreenState extends State<Unit4RecurrenceScreen> {
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: DataTable(
-                  headingRowColor: WidgetStateProperty.all(const Color(0xFF0F172A)),
+                  headingRowColor: WidgetStateProperty.all(const Color(0xFFF1F5F9)),
                   columns: const [
                     DataColumn(label: Text("Period (n)", style: TextStyle(fontWeight: FontWeight.bold))),
                     DataColumn(label: Text("1st-Order Forecast a_n", style: TextStyle(fontWeight: FontWeight.bold))),
@@ -246,7 +246,7 @@ class _Unit4RecurrenceScreenState extends State<Unit4RecurrenceScreen> {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: const Color(0xFF0F172A),
+                color: const Color(0xFFF1F5F9),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: color.withOpacity(0.3)),
               ),
@@ -264,7 +264,7 @@ class _Unit4RecurrenceScreenState extends State<Unit4RecurrenceScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text("• ", style: TextStyle(color: Color(0xFF94A3B8))),
-                      Expanded(child: Text(st, style: const TextStyle(color: Colors.white, fontSize: 11))),
+                      Expanded(child: Text(st, style: const TextStyle(color: Color(0xFF0F172A), fontSize: 11))),
                     ],
                   ),
                 )),
@@ -280,7 +280,7 @@ class _Unit4RecurrenceScreenState extends State<Unit4RecurrenceScreen> {
       children: [
         Container(width: 12, height: 12, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
         const SizedBox(width: 6),
-        Text(label, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+        Text(label, style: const TextStyle(color: Color(0xFF475569), fontSize: 12)),
       ],
     );
   }
@@ -299,8 +299,8 @@ class _Unit4RecurrenceScreenState extends State<Unit4RecurrenceScreen> {
         gridData: FlGridData(
           show: true,
           drawVerticalLine: true,
-          getDrawingHorizontalLine: (value) => const FlLine(color: Color(0xFF334155), strokeWidth: 0.8),
-          getDrawingVerticalLine: (value) => const FlLine(color: Color(0xFF334155), strokeWidth: 0.8),
+          getDrawingHorizontalLine: (value) => const FlLine(color: Color(0xFFE2E8F0), strokeWidth: 0.8),
+          getDrawingVerticalLine: (value) => const FlLine(color: Color(0xFFE2E8F0), strokeWidth: 0.8),
         ),
         titlesData: FlTitlesData(
           rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),

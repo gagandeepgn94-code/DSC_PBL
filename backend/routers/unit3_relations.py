@@ -307,8 +307,8 @@ def analyze_relations_and_functions():
 
     # Plot Hasse Diagram using matplotlib Agg
     fig, ax = plt.subplots(figsize=(9, 6), dpi=150)
-    fig.patch.set_facecolor('#0f172a')
-    ax.set_facecolor('#1e293b')
+    fig.patch.set_facecolor('#ffffff')
+    ax.set_facecolor('#f8fafc')
 
     # Draw edges
     for u, v in TR.edges():
@@ -327,7 +327,7 @@ def analyze_relations_and_functions():
         ax.scatter([x], [y], s=1200, color=color, edgecolors='#ffffff', linewidths=2.5, zorder=3)
         ax.text(
             x, y, f"{c_name}\n(ID: {node})",
-            color='#ffffff' if lvl != 0 else '#0f172a',
+            color='#0f172a',
             fontsize=8,
             fontweight='bold',
             ha='center',
@@ -335,7 +335,7 @@ def analyze_relations_and_functions():
             zorder=4
         )
 
-    ax.set_title("Hasse Diagram: Library Category Poset (Transitive Reduction)", color='#f8fafc', fontsize=12, pad=15, fontweight='bold')
+    ax.set_title("Hasse Diagram: Library Category Poset (Transitive Reduction)", color='#0f172a', fontsize=12, pad=15, fontweight='bold')
     ax.axis('off')
     plt.tight_layout()
 

@@ -2,6 +2,7 @@
 
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 class Base64ImageViewer extends StatelessWidget {
   final String base64String;
@@ -22,13 +23,13 @@ class Base64ImageViewer extends StatelessWidget {
         height: height ?? 250,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: const Color(0xFF1E293B),
+          color: AppTheme.surface,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFF334155)),
+          border: Border.all(color: AppTheme.borderColor),
         ),
         child: const Text(
           "Plot awaiting generation",
-          style: TextStyle(color: Color(0xFF94A3B8)),
+          style: TextStyle(color: AppTheme.textMuted),
         ),
       );
     }
@@ -42,26 +43,29 @@ class Base64ImageViewer extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            color: const Color(0xFF0F172A),
+            decoration: const BoxDecoration(
+              color: AppTheme.surfaceAlt,
+              border: Border(bottom: BorderSide(color: AppTheme.borderColor)),
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   title,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.textPrimary,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.fullscreen, color: Color(0xFF38BDF8), size: 20),
+                  icon: const Icon(Icons.fullscreen, color: AppTheme.primary, size: 20),
                   tooltip: 'View Fullscreen',
                   onPressed: () {
                     showDialog(
                       context: context,
                       builder: (ctx) => Dialog(
-                        backgroundColor: const Color(0xFF0F172A),
+                        backgroundColor: AppTheme.surface,
                         child: InteractiveViewer(
                           child: Image.memory(imageBytes, fit: BoxFit.contain),
                         ),
@@ -79,7 +83,7 @@ class Base64ImageViewer extends StatelessWidget {
             maxScale: 4.0,
             child: Container(
               height: height ?? 320,
-              color: const Color(0xFF0F172A),
+              color: AppTheme.surface,
               child: Image.memory(
                 imageBytes,
                 fit: BoxFit.contain,

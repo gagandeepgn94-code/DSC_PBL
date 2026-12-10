@@ -27,7 +27,7 @@ class IntelligentLibraryApp extends StatelessWidget {
     return MaterialApp(
       title: "Intelligent Library Management System – Mathematical Modelling & AI",
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
+      theme: AppTheme.lightTheme,
       home: const MainNavigationScaffold(),
     );
   }

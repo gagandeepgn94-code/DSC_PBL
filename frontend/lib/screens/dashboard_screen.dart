@@ -80,24 +80,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // High-End Editorial Hero Banner
+          // Clean Institutional Header Card (no gradients)
           Container(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF0F1D36), Color(0xFF161838), Color(0xFF0B1325)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppTheme.primary.withOpacity(0.22)),
-              boxShadow: [
-                BoxShadow(
-                  color: AppTheme.primary.withOpacity(0.06),
-                  blurRadius: 28,
-                  offset: const Offset(0, 8),
-                ),
-              ],
+              color: AppTheme.surface,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppTheme.borderColor),
             ),
             child: Row(
               children: [
@@ -108,49 +97,44 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       Row(
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
-                              color: AppTheme.secondary.withOpacity(0.15),
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: AppTheme.secondary.withOpacity(0.4)),
+                              color: const Color(0xFFDCFCE7),
+                              borderRadius: BorderRadius.circular(6),
                             ),
-                            child: const Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(Icons.circle, size: 7, color: AppTheme.secondary),
-                                SizedBox(width: 6),
-                                Text("LIVE SYSTEM", style: TextStyle(color: AppTheme.secondary, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.8)),
-                              ],
+                            child: const Text(
+                              "LIVE",
+                              style: TextStyle(color: AppTheme.secondary, fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 0.6),
                             ),
                           ),
                           const SizedBox(width: 10),
                           const Text(
-                            "UE25CS2301 · PBL",
-                            style: TextStyle(color: Color(0xFF94A3B8), fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.6),
+                            "UE25CS2301 · Discrete Structures PBL",
+                            style: TextStyle(color: AppTheme.textSecondary, fontSize: 12, fontWeight: FontWeight.w600),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                       const Text(
                         "Intelligent Library Management System",
                         style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 24,
+                          color: AppTheme.textPrimary,
+                          fontSize: 22,
                           fontWeight: FontWeight.w800,
-                          letterSpacing: -0.6,
+                          letterSpacing: -0.5,
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 4),
                       const Text(
                         "Mathematical Modelling, Discrete Structures & AI-Based Budget Optimization",
                         style: TextStyle(
-                          color: Color(0xFF94A3B8),
+                          color: AppTheme.textSecondary,
                           fontSize: 13,
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 12),
                       Wrap(
-                        spacing: 8,
+                        spacing: 6,
                         runSpacing: 6,
                         children: [
                           _buildPill("SymPy Logic"),
@@ -179,8 +163,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
             title: "Live Library Metrics",
             subtitle: "Real-time automated inventory and transaction statistics",
             trailing: Chip(
-              label: Text("BaseURL: ${prov.apiService.baseUrl}", style: const TextStyle(fontSize: 11)),
-              backgroundColor: const Color(0xFF1E293B),
+              label: Text("API: ${prov.apiService.baseUrl}", style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary)),
+              backgroundColor: AppTheme.surfaceAlt,
+              side: const BorderSide(color: AppTheme.borderColor),
             ),
           ),
           LayoutBuilder(
@@ -284,12 +269,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 children: [
                                   Text(
                                     "${bb.bookId}: ${bb.title}",
-                                    style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                                    style: const TextStyle(color: AppTheme.textPrimary, fontSize: 16, fontWeight: FontWeight.bold),
                                   ),
                                   const SizedBox(height: 3),
                                   Text(
                                     "By ${bb.author} · ${bb.categoryName}${prov.isLibrarian ? ' · Held by ${bb.studentName} (${bb.studentId})' : ''}",
-                                    style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 12),
+                                    style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12),
                                   ),
                                 ],
                               ),
@@ -324,21 +309,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           width: double.infinity,
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF090E1A),
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: Colors.white.withOpacity(0.07)),
+                            color: AppTheme.surfaceAlt,
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: AppTheme.borderColor),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text(
                                 "BOOK CONTENT & STUDY NOTES",
-                                style: TextStyle(color: AppTheme.primary, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.8),
+                                style: TextStyle(color: AppTheme.primary, fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 0.8),
                               ),
                               const SizedBox(height: 6),
                               Text(
                                 bb.content,
-                                style: const TextStyle(color: Color(0xFFE2E8F0), fontSize: 13, height: 1.5),
+                                style: const TextStyle(color: AppTheme.textPrimary, fontSize: 13, height: 1.5),
                               ),
                             ],
                           ),
@@ -390,7 +375,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: DataTable(
-                headingRowColor: WidgetStateProperty.all(const Color(0xFF090E1A)),
+                headingRowColor: WidgetStateProperty.all(AppTheme.surfaceAlt),
                 columns: const [
                   DataColumn(label: Text("Book ID", style: TextStyle(fontWeight: FontWeight.bold))),
                   DataColumn(label: Text("Title", style: TextStyle(fontWeight: FontWeight.bold))),
@@ -542,7 +527,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 : SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: DataTable(
-                      headingRowColor: WidgetStateProperty.all(const Color(0xFF0F172A)),
+                      headingRowColor: WidgetStateProperty.all(AppTheme.surfaceAlt),
                       columns: const [
                         DataColumn(label: Text("Txn #", style: TextStyle(fontWeight: FontWeight.bold))),
                         DataColumn(label: Text("Student", style: TextStyle(fontWeight: FontWeight.bold))),
@@ -576,7 +561,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: DataTable(
-                headingRowColor: WidgetStateProperty.all(const Color(0xFF0F172A)),
+                headingRowColor: WidgetStateProperty.all(AppTheme.surfaceAlt),
                 columns: const [
                   DataColumn(label: Text("Student ID", style: TextStyle(fontWeight: FontWeight.bold))),
                   DataColumn(label: Text("Name", style: TextStyle(fontWeight: FontWeight.bold))),
@@ -632,12 +617,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
       margin: const EdgeInsets.only(top: 4),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.18),
-        borderRadius: BorderRadius.circular(12),
+        color: AppTheme.surfaceAlt,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: AppTheme.borderColor),
       ),
       child: Text(
         text,
-        style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600),
+        style: const TextStyle(color: AppTheme.textSecondary, fontSize: 11, fontWeight: FontWeight.w600),
       ),
     );
   }

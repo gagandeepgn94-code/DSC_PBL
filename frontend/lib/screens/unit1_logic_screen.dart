@@ -69,7 +69,7 @@ class _Unit1LogicScreenState extends State<Unit1LogicScreen> {
                 children: [
                   const Text(
                     "Evaluate Transaction Propositional State",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -201,7 +201,7 @@ class _Unit1LogicScreenState extends State<Unit1LogicScreen> {
                         const SizedBox(width: 10),
                         const Text(
                           "SymPy Boolean Formula Simplification",
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
                         ),
                       ],
                     ),
@@ -229,9 +229,9 @@ class _Unit1LogicScreenState extends State<Unit1LogicScreen> {
                       margin: const EdgeInsets.symmetric(vertical: 6),
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF0F172A),
+                        color: const Color(0xFFF1F5F9),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: const Color(0xFF334155)),
+                        border: Border.all(color: const Color(0xFFE2E8F0)),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -251,12 +251,12 @@ class _Unit1LogicScreenState extends State<Unit1LogicScreen> {
                                   style: const TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold, fontSize: 13),
                                 ),
                                 const SizedBox(height: 4),
-                                Text(step.statement, style: const TextStyle(color: Colors.white, fontSize: 13)),
+                                Text(step.statement, style: const TextStyle(color: Color(0xFF0F172A), fontSize: 13)),
                                 const SizedBox(height: 6),
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                   decoration: BoxDecoration(
-                                    color: Colors.black38,
+                                    color: Color(0xFFE2E8F0),
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: Text(
@@ -285,7 +285,7 @@ class _Unit1LogicScreenState extends State<Unit1LogicScreen> {
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: DataTable(
-                  headingRowColor: WidgetStateProperty.all(const Color(0xFF0F172A)),
+                  headingRowColor: WidgetStateProperty.all(const Color(0xFFF1F5F9)),
                   columns: const [
                     DataColumn(label: Text("Row #", style: TextStyle(fontWeight: FontWeight.bold))),
                     DataColumn(label: Text("P (Active)", style: TextStyle(fontWeight: FontWeight.bold))),
@@ -389,7 +389,7 @@ class _Unit1LogicScreenState extends State<Unit1LogicScreen> {
                 const SizedBox(height: 4),
                 Text(
                   res.reason,
-                  style: const TextStyle(color: Colors.white, fontSize: 13),
+                  style: const TextStyle(color: Color(0xFF0F172A), fontSize: 13),
                 ),
               ],
             ),
@@ -404,7 +404,7 @@ class _Unit1LogicScreenState extends State<Unit1LogicScreen> {
     final color = val ? AppTheme.secondary : AppTheme.error;
 
     return Card(
-      color: const Color(0xFF131C2E),
+      color: const Color(0xFFF8FAFC),
       child: Padding(
         padding: const EdgeInsets.all(12.0),
         child: Column(
@@ -434,7 +434,7 @@ class _Unit1LogicScreenState extends State<Unit1LogicScreen> {
             ),
             Text(
               prop?.name ?? "",
-              style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600),
+              style: const TextStyle(color: Color(0xFF0F172A), fontSize: 12, fontWeight: FontWeight.w600),
             ),
             Text(
               prop?.fact ?? "",
@@ -459,9 +459,9 @@ class _Unit1LogicScreenState extends State<Unit1LogicScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: const Color(0xFF0F172A),
+                color: const Color(0xFFF1F5F9),
                 borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: const Color(0xFF334155)),
+                border: Border.all(color: const Color(0xFFE2E8F0)),
               ),
               child: Text(
                 formula,

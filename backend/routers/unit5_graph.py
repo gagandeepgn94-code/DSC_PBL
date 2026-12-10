@@ -241,8 +241,8 @@ def get_library_network():
     # Plot 1: Main Library Network
     # -------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(10, 7), dpi=150)
-    fig.patch.set_facecolor('#0f172a')
-    ax.set_facecolor('#1e293b')
+    fig.patch.set_facecolor('#ffffff')
+    ax.set_facecolor('#f8fafc')
 
     # Draw edges
     nx.draw_networkx_edges(G, pos, ax=ax, edge_color='#64748b', alpha=0.6, width=1.4)
@@ -257,10 +257,10 @@ def get_library_network():
 
     # Draw labels
     labels = {n: G.nodes[n].get("label", n)[:10] for n in G.nodes()}
-    nx.draw_networkx_labels(G, pos, labels=labels, font_size=7, font_color='#ffffff', ax=ax)
+    nx.draw_networkx_labels(G, pos, labels=labels, font_size=7, font_color='#0f172a', ax=ax)
 
-    ax.set_title("Library Network Graph (Books, Authors, Students, Sections)", color='#f8fafc', fontsize=12, fontweight='bold', pad=12)
-    legend = ax.legend(facecolor='#1e293b', edgecolor='#475569', labelcolor='#e2e8f0', loc='lower right')
+    ax.set_title("Library Network Graph (Books, Authors, Students, Sections)", color='#0f172a', fontsize=12, fontweight='bold', pad=12)
+    legend = ax.legend(facecolor='#ffffff', edgecolor='#cbd5e1', labelcolor='#0f172a', loc='lower right')
     ax.axis('off')
     plt.tight_layout()
 
@@ -274,8 +274,8 @@ def get_library_network():
     # Plot 2: Block Graph (Biconnected Components)
     # -------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(10, 7), dpi=150)
-    fig.patch.set_facecolor('#0f172a')
-    ax.set_facecolor('#1e293b')
+    fig.patch.set_facecolor('#ffffff')
+    ax.set_facecolor('#f8fafc')
 
     palette = ['#f43f5e', '#06b6d4', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#3b82f6', '#84cc16']
     
@@ -285,10 +285,10 @@ def get_library_network():
         subG = G.subgraph(block)
         nx.draw_networkx_edges(subG, pos, ax=ax, edge_color=col, width=2.5, alpha=0.85)
 
-    nx.draw_networkx_nodes(G, pos, ax=ax, node_color='#cbd5e1', node_size=400, edgecolors='#0f172a', linewidths=1.5)
+    nx.draw_networkx_nodes(G, pos, ax=ax, node_color='#334155', node_size=400, edgecolors='#0f172a', linewidths=1.5)
     nx.draw_networkx_labels(G, pos, labels=labels, font_size=7, font_color='#0f172a', ax=ax)
 
-    ax.set_title(f"Block Decomposition Graph ({len(blocks_raw)} Biconnected Components)", color='#f8fafc', fontsize=12, fontweight='bold', pad=12)
+    ax.set_title(f"Block Decomposition Graph ({len(blocks_raw)} Biconnected Components)", color='#0f172a', fontsize=12, fontweight='bold', pad=12)
     ax.axis('off')
     plt.tight_layout()
 
@@ -302,8 +302,8 @@ def get_library_network():
     # Plot 3: Cut-Points (Articulation Points) & Bridges
     # -------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(10, 7), dpi=150)
-    fig.patch.set_facecolor('#0f172a')
-    ax.set_facecolor('#1e293b')
+    fig.patch.set_facecolor('#ffffff')
+    ax.set_facecolor('#f8fafc')
 
     # Regular edges
     nx.draw_networkx_edges(G, pos, ax=ax, edge_color='#475569', alpha=0.5, width=1.2)
@@ -326,10 +326,10 @@ def get_library_network():
             edgecolors='#fef08a', linewidths=2.5, ax=ax, label='Cut-Points (Articulation Points)'
         )
 
-    nx.draw_networkx_labels(G, pos, labels=labels, font_size=7, font_color='#ffffff', ax=ax)
+    nx.draw_networkx_labels(G, pos, labels=labels, font_size=7, font_color='#0f172a', ax=ax)
 
-    ax.set_title(f"Vulnerability Analysis: Cut-Points ({len(cut_pts)}) & Bridges ({len(brg_list)})", color='#f8fafc', fontsize=12, fontweight='bold', pad=12)
-    ax.legend(facecolor='#1e293b', edgecolor='#475569', labelcolor='#e2e8f0', loc='lower right')
+    ax.set_title(f"Vulnerability Analysis: Cut-Points ({len(cut_pts)}) & Bridges ({len(brg_list)})", color='#0f172a', fontsize=12, fontweight='bold', pad=12)
+    ax.legend(facecolor='#ffffff', edgecolor='#cbd5e1', labelcolor='#0f172a', loc='lower right')
     ax.axis('off')
     plt.tight_layout()
 

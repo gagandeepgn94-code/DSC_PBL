@@ -173,7 +173,7 @@ class MainNavigationScaffold extends StatelessWidget {
                         const Text(
                           "PBL-LMS",
                           style: TextStyle(
-                            color: Colors.white,
+                            color: AppTheme.textPrimary,
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
                           ),
@@ -207,25 +207,22 @@ class MainNavigationScaffold extends StatelessWidget {
         children: [
           DrawerHeader(
             decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Color(0xFF0F172A), Color(0xFF1E293B)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+              color: AppTheme.surfaceAlt,
+              border: Border(bottom: BorderSide(color: AppTheme.borderColor)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                const Icon(Icons.menu_book, color: AppTheme.primary, size: 36),
+                const Icon(Icons.menu_book, color: AppTheme.primary, size: 32),
                 const SizedBox(height: 10),
                 const Text(
                   "Intelligent Library System",
-                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                  style: TextStyle(color: AppTheme.textPrimary, fontWeight: FontWeight.bold, fontSize: 16),
                 ),
                 Text(
                   "Signed in as ${prov.currentUser?.fullName ?? ''}",
-                  style: TextStyle(color: Colors.white.withOpacity(0.7), fontSize: 12),
+                  style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12),
                 ),
               ],
             ),
@@ -241,7 +238,7 @@ class MainNavigationScaffold extends StatelessWidget {
               title: Text(
                 d.label,
                 style: TextStyle(
-                  color: isSelected ? AppTheme.primary : Colors.white,
+                  color: isSelected ? AppTheme.primary : AppTheme.textPrimary,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
@@ -262,15 +259,15 @@ class MainNavigationScaffold extends StatelessWidget {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1E293B),
-        title: const Text("Configure Backend BaseURL", style: TextStyle(color: Colors.white)),
+        backgroundColor: AppTheme.surface,
+        title: const Text("Configure Backend BaseURL", style: TextStyle(color: AppTheme.textPrimary)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
               "Default: http://127.0.0.1:8000\nFor Android Emulator, use: http://10.0.2.2:8000\nFor AWS EC2, enter EC2 Public IP.",
-              style: TextStyle(color: Color(0xFF94A3B8), fontSize: 12),
+              style: TextStyle(color: AppTheme.textSecondary, fontSize: 12),
             ),
             const SizedBox(height: 12),
             TextField(
